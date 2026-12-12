@@ -1,0 +1,14 @@
+32 groups (first 20 cells each), seeds 0-100000, draws 0-1499
+HIT seed 1243 draw 0: ('Supplementary Figure 3a-f', 'K') ('EV_R loop', '') from cell K3
+HIT seed 1243 draw 68: ('Supplementary Figure 3a-f', 'K') ('EV_Damage', '') from cell K71
+HIT seed 1243 draw 136: ('Supplementary Figure 3a-f', 'K') ('Smad_R loop', '') from cell K139
+HIT seed 1243 draw 204: ('Supplementary Figure 3a-f', 'K') ('Smad_Damage', '') from cell K207
+HIT seed 1502 draw 0: ('Supplementary Figure 3a-f', 'B') ('EV_Damage', '') from cell B68
+HIT seed 1502 draw 67: ('Supplementary Figure 3a-f', 'B') ('EIF5A_Damage', '') from cell B200
+HIT seed 1561 draw 0: ('Supplementary Figure 3a-f', 'B') ('EV_R loop', '') from cell B3
+HIT seed 1561 draw 65: ('Supplementary Figure 3a-f', 'B') ('EIF5A_R loop', '') from cell B135
+HIT seed 1578 draw 0: ('Supplementary Figure 3a-f', 'E') ('shCtrl_R loop', '') from cell E3
+HIT seed 1578 draw 63: ('Supplementary Figure 3a-f', 'E') ('shEIF5A_R loop', '') from cell E134
+HIT seed 1664 draw 0: ('Supplementary Figure 3a-f', 'E') ('shCtrl_Damage', '') from cell E66
+HIT seed 1664 draw 68: ('Supplementary Figure 3a-f', 'E') ('shEIF5A_Damage', '') from cell E197
+done: 12 hits

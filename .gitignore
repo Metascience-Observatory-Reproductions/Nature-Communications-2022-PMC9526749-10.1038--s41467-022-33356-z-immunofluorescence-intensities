@@ -1,0 +1,6 @@
+sources/
+__pycache__/
+*.pyc
+*.log
+run_meta*.json
+.Rhistory
