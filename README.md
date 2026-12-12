@@ -17,22 +17,21 @@ Findings discussed in this README file are presented for informational purposes 
 
 ## Dataset
 
-The workbook "Source Data Images.xlsx" is the paper's source-data file (PMC Open Access supplement `41467_2022_33356_MOESM3_ESM.zip`). Each sheet lists one value per cell (one row per analysed cell), labelled by group:
+"Source Data Images.xlsx" is the paper's source-data workbook (PMC Open Access supplement `41467_2022_33356_MOESM3_ESM.zip`), one row per analysed cell:
 
-- **Fig.3, columns O, S, W, AA** ("Intensity"; panels f, g, h, i). The groups are RNaseR−/+ × R_loop/Damage × EV/OE; 2,578 cells in all.
-- **Supplementary Figure 1f,g, l, columns C and G** ("Fold"; panels 1f, 1g). The groups are WT and Si for circHIPK3, circSPECC1 and circADARB1; 794 cells.
-- **Supplementary Figure 3a-f, columns B, E, H, K, N, Q** ("value"; panels 3a–3f). The groups are control and treated, each for R loop and Damage; 1,586 cells.
+- **Fig.3**, columns O, S, W, AA ("Intensity"; Fig. 3f–i), groups RNaseR−/+ × R_loop/Damage × EV/OE: 2,578 cells.
+- **Supplementary Figure 1f,g, l**, columns C and G ("Fold"; Supp. Fig. 1f, 1g), WT and Si for three circRNAs: 794 cells.
+- **Supplementary Figure 3a-f**, columns B, E, H, K, N, Q ("value"; Supp. Fig. 3a–f), control and treated for R loop and Damage: 1,586 cells.
 
 What the paper says these values are:
 
-- Fig. 3 caption: "f IF of R-loop, ciR-loop, and DNA damage upon Ddx39a overexpression (OE) in XPO4 KO cells. Corresponding empty vector (EV) was used as a negative control. R-loop, red; DNA damage, green. Quantification of nuclear IF signals is shown with bar figure." Panels g–i describe Ddx39b OE, Srsf1 knockdown and Sf3a1 knockdown the same way. "For a–i, n = number of cells analyzed."
-- Methods, "Immunofluorescence (IF) staining": "The intensity of the nuclear fluorescence signals was analyzed using Image J software."
-- Methods, "Quantification of FISH and IF images": "Images were analyzed and quantified using ImageJ. Statistical analysis and data visualization were conducted using GraphPad or R software."
-- Methods, "Quantification and statistical analysis": "The intensity or nuclear/total ratio was normalized to the corresponding control (labeled in boxplots with mean relative control signal = 1). P values were from unpaired Student’s t test, and were calculated by relative value of the intensity or nuclear/total ratio. Every cells were randomly selected for statistical analysis."
-- Fig. 3 legend: "P values from unpaired two-sided Student’s t test, P values were indicated in the figures. Source data are provided as a Source data file."
+- Fig. 3 caption: "Quantification of nuclear IF signals is shown with bar figure." and "For a–i, n = number of cells analyzed."
+- Methods: "The intensity of the nuclear fluorescence signals was analyzed using Image J software." and "Images were analyzed and quantified using ImageJ. Statistical analysis and data visualization were conducted using GraphPad or R software."
+- Methods: "The intensity or nuclear/total ratio was normalized to the corresponding control (labeled in boxplots with mean relative control signal = 1)."
+- Fig. 3 legend: "P values from unpaired two-sided Student’s t test, P values were indicated in the figures."
 - Data availability: "The statistics data generated in this study are provided in the Source data file."
 
-The article's mentions of randomness concern randomly chosen circRNAs, randomly assigned mice and randomly selected cells. No sentence describes simulated or generated values.
+The paper's mentions of randomness concern randomly chosen circRNAs, randomly assigned mice and randomly selected cells. No sentence describes simulated values.
 
 ## Finding
 
@@ -92,18 +91,13 @@ all_cols <- list(fig3f, fig3g, fig3h, fig3i, s1f, s1g, s3a, s3b, s3c, s3d, s3e, 
 cat(sum(lengths(all_cols)), "values\n")
 ```
 
-- **Distributions.** Every group is a normal sample, `rnorm(n, mean, sd)`, folded at zero with `abs()`. 154 of the reproduced cells are the absolute value of a negative draw (for example `H239` of Supp. Fig. 3c, 0.131603246523098, is |1 + 0.35 z| for the draw z = −3.233 at position 236 of seed 1234).
-- **Controls.** The control groups (EV, WT, shCtrl) of Fig. 3f–i, Supp. Fig. 1f, 1g, 3c, 3d, 3e and 3f are divided by their own mean, so all 30 average exactly 1. That matches the Methods' "mean relative control signal = 1".
-- **Treated groups.** The treated groups (OE/KD, Si, EIF4E, Smad) are not divided by the control mean. Their constants are round numbers on the published scale, for example `rnorm(65, 1, 0.32)` and `rnorm(67, 0.325, 0.234)`. In Fig. 3f–i the treated mean is `rnorm(1, f, f/4)` and the SD is `f/2 + |rnorm(1, 0, f/4)|`, with f = 0.45, 0.4, 2.2 and 2 for panels f–i. In Supp. Fig. 3a and 3b no group is rescaled, so their control means are 1.004–1.011, not exactly 1.
-- **Group sizes.** The group sizes in the program are the numbers of cells in the sheet.
-- **Stream positions.**
-  - Fig. 3f and 3g share one `set.seed(1234)` stream: 3g continues where 3f ends.
-  - Supp. Fig. 1f, 1g and 3c each restart `set.seed(1234)` and therefore reuse the same draws.
-  - Supp. Fig. 3e and 3f both restart `set.seed(123)`.
-- **Disclosure.** The paper does not say that any of these values were simulated.
-- **Screen's kit.** The screen's kit ("Generator details" below) fits each block it found as `mean + sd * z`, covering 3,545 cells. For a rescaled control group, the kit's mean and SD are this program's `1` and `sd` divided by the group's mean before rescaling. For example, the kit's `rnorm(69, 1.0966249434, 0.33995373245)` is `ctrl(69, 0.31)`, and 0.33995373245 / 1.0966249434 = 0.31. Both give the same values.
+- Every group is `abs(rnorm(n, mean, sd))`; 154 reproduced cells are the absolute value of a negative draw (e.g. Supp. Fig. 3c `H239` = 0.131603246523098 = |1 + 0.35 z|, z = −3.233).
+- Control groups of Fig. 3f–i, Supp. Fig. 1f, 1g and 3c–f are divided by their own mean, so all 30 average exactly 1 ("mean relative control signal = 1"). Treated groups are not rescaled; their constants are round on the published scale (e.g. `rnorm(67, 0.325, 0.234)`). Supp. Fig. 3a, 3b rescale nothing.
+- In Fig. 3f–i the treated mean is `rnorm(1, f, f/4)` and SD `f/2 + |rnorm(1, 0, f/4)|`, f = 0.45, 0.4, 2.2, 2.
+- Group sizes are the sheet's. The paper does not say that any values were simulated.
+- The screen's kit ("Generator details" below) fits each block as `mean + sd * z` (3,545 cells). For a rescaled control its mean and SD are the program's `1, sd` divided by the group's pre-rescaling mean: the kit's `rnorm(69, 1.0966249434, 0.33995373245)` is `ctrl(69, 0.31)`. Both give the same values.
 
-Run `python replay.py`. It prints one line per column, then:
+`python replay.py` prints one line per column, then:
 
 ```
 154 reproduced cells are the absolute value of a negative draw.
@@ -111,38 +105,26 @@ Run `python replay.py`. It prints one line per column, then:
 4940 of 4940 claimed cells reproduced at the stored precision (15 significant digits).
 ```
 
-`Rscript replay.R` runs the same recipe in R and prints the same counts.
+`Rscript replay.R` runs the same recipe in R with the same counts.
 
 ## Published vs generated values
 
-The first and last cell of each column, from `compare.csv` (all 4,958 cells are there). "Generated" is the generator's value rounded the way the workbook stores numbers (15 significant digits).
+The first cell of each column (all 4,958 are in `compare.csv`). The workbook stores 15 significant digits, rounded half up from the double's shortest decimal form.
 
 | panel | cell | group | published | generated (15 digits) | seed, draw |
 |---|---|---|---|---|---|
 | Fig 3f | O3 | RNaseR-_R_loop EV | 1.325134459977 | 1.325134459977 | 1234, 1 |
-| Fig 3f | O636 | RNaseR+_Damage OE | 0.0321661538420024 | 0.0321661538420024 | 1234, 645 |
 | Fig 3g | S3 | RNaseR-_R_loop EV | 1.10654004368299 | 1.10654004368299 | 1234, 647 |
-| Fig 3g | S660 | RNaseR+_Damage OE | 0.165630478295146 | 0.165630478295146 | 1234, 1315 |
 | Fig 3h | W3 | RNaseR-_R_loop EV | 1.54445631440918 | 1.54445631440918 | 1111, 1 |
-| Fig 3h | W685 | RNaseR+_Damage OE | 4.32314846562306 | 4.32314846562306 | 1111, 694 |
 | Fig 3i | AA3 | RNaseR-_R_loop EV | 0.80106369185573 | 0.80106369185573 | 111, 1 |
-| Fig 3i | AA605 | RNaseR+_Damage OE | 2.43524742932334 | 2.43524742932334 | 111, 614 |
-| Supp. Fig. 1f | C3 | circHIPK3 WT | 0.686278436578513 | 0.686278436578513 | 1234, 0 |
-| Supp. Fig. 1f | C402 | circADARB1 Si | 0.0942846185378968 | 0.0942846185378968 | 1234, 399 |
-| Supp. Fig. 1g | G3 | circHipk3 WT | 0.755512008746025 | 0.755512008746025 | 1234, 0 |
-| Supp. Fig. 1g | G396 | circAdarb1 Si | 0.448443635335343 | 0.448443635335343 | 1234, 393 |
-| Supp. Fig. 3a | B3 | EV_R loop | 0.785013583746845 | 0.785013583746845 | 1561, 0 |
-| Supp. Fig. 3a | B266 | EIF5A_Damage | 0.706239952796531 | 0.706239952796531 | 1502, 133 |
-| Supp. Fig. 3b | E3 | shCtrl_R loop | 0.836231797337014 | 0.836231797337014 | 1578, 0 |
-| Supp. Fig. 3b | E264 | shEIF5A_Damage | 0.87383588083866 | 0.87383588083866 | 1664, 135 |
-| Supp. Fig. 3c | H3 | EV_R loop | 0.713442816600838 | 0.713442816600838 | 1234, 0 |
-| Supp. Fig. 3c | H262 | Smad_Damage | 1.14175098190173 | 1.14175098190173 | 1234, 259 |
-| Supp. Fig. 3d | K3 | EV_R loop | 0.846099620506975 | 0.846099620506975 | 1243, 0 |
-| Supp. Fig. 3d | K274 | Smad_Damage | 0.660962297885097 | 0.660962297885097 | 1243, 271 |
-| Supp. Fig. 3e | N3 | EV_R loop | 0.826551685565836 | 0.826551685565836 | 123, 0 |
-| Supp. Fig. 3e | N262 | EIF4E_Damage | 0.463484298988291 | 0.463484298988291 | 123, 259 |
-| Supp. Fig. 3f | Q3 | EV_R loop | 0.789144111555274 | 0.789144111555274 | 123, 0 |
-| Supp. Fig. 3f | Q270 | EIF4E_Damage | 0.490607055288285 | 0.490607055288285 | 123, 267 |
+| Supp. 1f | C3 | circHIPK3 WT | 0.686278436578513 | 0.686278436578513 | 1234, 0 |
+| Supp. 1g | G3 | circHipk3 WT | 0.755512008746025 | 0.755512008746025 | 1234, 0 |
+| Supp. 3a | B3 | EV_R loop | 0.785013583746845 | 0.785013583746845 | 1561, 0 |
+| Supp. 3b | E3 | shCtrl_R loop | 0.836231797337014 | 0.836231797337014 | 1578, 0 |
+| Supp. 3c | H3 | EV_R loop | 0.713442816600838 | 0.713442816600838 | 1234, 0 |
+| Supp. 3d | K3 | EV_R loop | 0.846099620506975 | 0.846099620506975 | 1243, 0 |
+| Supp. 3e | N3 | EV_R loop | 0.826551685565836 | 0.826551685565836 | 123, 0 |
+| Supp. 3f | Q3 | EV_R loop | 0.789144111555274 | 0.789144111555274 | 123, 0 |
 
 ## Blocks by seed
 
@@ -161,32 +143,29 @@ All blocks are R's default generator (Mersenne-Twister, `rnorm` by inversion) un
 | 1664 | R `rnorm` | 2 | 136 | 0-135 | Supp. Fig. 3b E66:E133, E197:E264 (draws 0-135) |
 | **total** | | **68** | **4958** | | |
 
-The cell counts include the 18 last-bit cells listed under "Not explained". Seed 1234 is restarted four times: Fig. 3f–g, Supp. Fig. 1f, 1g and 3c. Seed 123 is restarted twice (Supp. Fig. 3e, 3f). In the Fig. 3 streams (seeds 111, 1111, 1234 for 3f–g), the draws missing from "draws used" are the parameter draws: one before each control group (its SD) and two before each treated group (its mean and SD).
+Seed 1234 is restarted for Fig. 3f (continuing into 3g), Supp. Fig. 1f, 1g and 3c; seed 123 for Supp. Fig. 3e and 3f. Gaps in the Fig. 3 draws are the parameter draws: one before each control group, two before each treated group. Counts include the 18 last-bit cells.
 
 ## Supporting observations
 
-`python checks.py` (no generator involved):
+From `python checks.py` (no generator involved):
 
-1. All 30 control groups of the columns where controls are rescaled average exactly 1 (largest |mean − 1| = 4.4e-16). The four control groups of Supp. Fig. 3a and 3b average 1.000437–1.010770.
-2. Fig. 3f–i print n under each box. 30 of the 32 equal the number of cells in the source data. The two that do not: Fig. 3g RNaseR+ damage OE is printed n = 91 but has 81 cells, and Fig. 3i RNaseR+ damage OE is printed n = 79 but has 71.
-3. The 16 P values printed in Fig. 3f–i (e.g. "p=1.285E-08", "p=4.605E-15", "p< 2.2e-16") equal the Welch t-test on the published cells, which is R's `t.test()` default, in 16 of 16 comparisons. Student's equal-variance test, which the legends name, gives the printed value in 7 of 16, all of them "p< 2.2e-16". This includes the two groups with mismatched n labels: the printed P values correspond to the 81 and 71 cells in the sheet.
-4. Supplementary Fig. 3a–f: every group size equals the printed n (63–68), and every comparison the figure marks "ns" has Welch P ≥ 0.136. Supplementary Fig. 1f and 1g: the six WT vs Si comparisons have Welch P between 2.0e-49 and 1.1e-26, below the printed "p< 2.2e-16".
-5. Columns that restart the same seed are exact linear functions of one another. For example, Supp. Fig. 1f rows 3–67 against Supp. Fig. 1g rows 3–67 give Pearson r = 1.000000000000, with the largest residual of the linear fit 7.8e-15. Supp. Fig. 1f vs 3c and 3e vs 3f behave the same.
+1. The 30 rescaled control groups average 1 within 4.4e-16; the four Supp. Fig. 3a, 3b controls average 1.000437–1.010770.
+2. 30 of the 32 n printed in Fig. 3f–i equal the sheet's group sizes. Fig. 3g and 3i RNaseR+ damage OE print n = 91 and 79; the sheet has 81 and 71 cells.
+3. The 16 P values printed in Fig. 3f–i equal the Welch t-test (R's `t.test()` default) on the published cells in 16 of 16 cases. Student's equal-variance test, which the legend names, matches 7 of 16 (all "p< 2.2e-16").
+4. Supp. Fig. 3a–f: group sizes equal the printed n, and every "ns" comparison has Welch P ≥ 0.136. Supp. Fig. 1f, 1g: Welch P from 2.0e-49 to 1.1e-26, below the printed "p< 2.2e-16".
+5. Columns restarting one seed are exact linear functions of each other: Supp. Fig. 1f vs 1g (rows 3–67) r = 1.000000000000, largest residual 7.8e-15; likewise 1f vs 3c and 3e vs 3f.
 6. All 3,548 values the screen parsed (`rngdetect_replay_kit/published_values.csv`) equal this transcription.
 
 ## Not explained
 
-- **18 last-bit cells.** These are W102, W112, W155, W171 and W174 (Fig. 3h); C205, C211, C221, C233, C261, C274, C319, C332, C364, C391 and C398 (Supp. Fig. 1f Si groups); and H212 and H230 (Supp. Fig. 3c). Their stored digits differ from the generated doubles by between 6.1e-18 and 5.8e-15. That is of the order of one unit in the last bit of the operands of `mean + sd * z`, and it is not enough to change any other digit. R 4.3.3 on Linux gives exactly the NumPy values, so the difference probably comes from the platform or R build on which the values were made. It is not reproduced here.
-- **Columns not reproduced.** Fig. 3a–e (columns B, E, H, K of the Fig.3 sheet; 834 cells) and Supplementary Fig. 1l (column K; 584 cells) are not reproduced.
-  - A search of R seeds 0–100,000 found no group start in them (`screen/seed_search.py`; output in `screen/seed_search_100k.txt`). The same search found the Supp. Fig. 3a, 3b and 3d columns.
-  - The `rngdetect` screen of the original workbook flagged nothing in these columns.
-  - In Fig. 3e (column K, "relative tail length"), 151 of the 236 values are within 1e-6 of a multiple of 1/251 (e.g. 0.219123506150696 ≈ 55/251), which normal draws would not give.
-- **Other sheets.** The workbook has 24 sheets. The `rngdetect` screen flagged only the three sheets above; the other sheets were not examined further here.
+- **18 last-bit cells**: W102, W112, W155, W171, W174, C205, C211, C221, C233, C261, C274, C319, C332, C364, C391, C398, H212, H230. They differ from the generated doubles by 6.1e-18 to 5.8e-15, about one unit in the last bit of `mean + sd * z`. R 4.3.3 on Linux gives the NumPy values; the difference may come from the platform or R build used.
+- **Not reproduced**: Fig. 3a–e (Fig.3 columns B, E, H, K; 834 cells) and Supp. Fig. 1l (column K; 584 cells). The screen flagged nothing there, and a search of R seeds 0–100,000 (`screen/seed_search.py`), which finds Supp. Fig. 3a, 3b and 3d, finds no group start. In Fig. 3e ("relative tail length") 151 of 236 values are within 1e-6 of a multiple of 1/251 (e.g. 0.219123506150696 ≈ 55/251).
+- **Other sheets**: the workbook has 24 sheets; the screen flagged only these three, and the rest were not examined here.
 
 ## Open checks
 
-- The Supplementary Information PDF prints no n for Supp. Fig. 1f, g, so the group sizes there were not compared.
-- Whether the box plots in Fig. 3f–i and Supp. Figs. 1 and 3 are drawn from exactly these cells was checked only through n and P values, not by reading plotted positions.
+- Supplementary Fig. 1f, g print no n, so group sizes there were not compared.
+- The box plots were compared only through n and P values, not plotted positions.
 - Fig. 3a–e and Supp. Fig. 1l could come from seeds above 100,000, another generator, or measurements.
 
 ## Status
