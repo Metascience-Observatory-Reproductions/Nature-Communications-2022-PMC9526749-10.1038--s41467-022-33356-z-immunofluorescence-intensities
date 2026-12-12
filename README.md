@@ -11,6 +11,10 @@
 
 Liang Chen, Yucong Wang, Jiamei Lin, Zhenxing Song, Qinwei Wang, Wenfang Zhao, Yan Wang, Xiaoyu Xiu, Yuqi Deng, Xiuzhi Li, Qiqi Li, Xiaolin Wang, Jingxin Li, Xu Liu, Kunpeng Liu, Jincong Zhou, Kuan Li, Yuchan Liu, Shanhui Liao, Qin Deng, Chao Xu, Qianwen Sun, Shengzhou Wu, Kaiming Zhang, Min-Xin Guan, Tianhua Zhou, Fei Sun, Xiujun Cai, Chuan Huang, Ge Shan. "Exportin 4 depletion leads to nuclear accumulation of a subset of circular RNAs". *Nature Communications* 13, 5769 (2022). DOI [10.1038/s41467-022-33356-z](https://doi.org/10.1038/s41467-022-33356-z); Europe PMC [PMC9526749](https://europepmc.org/article/PMC/PMC9526749).
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 The workbook "Source Data Images.xlsx" is the paper's source-data file (PMC Open Access supplement `41467_2022_33356_MOESM3_ESM.zip`). Each sheet lists one value per cell (one row per analysed cell), labelled by group:
